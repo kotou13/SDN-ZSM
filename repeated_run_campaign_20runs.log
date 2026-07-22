@@ -1,0 +1,1810 @@
+===== Repeated-run Experiment Campaign =====
+Runs per scenario: 20
+Expected total runs: 40
+Start: 2026-07-19T08:34:32-04:00
+
+===== DATE =====
+2026-07-19T08:34:32-04:00
+
+===== OS =====
+No LSB modules are available.
+Distributor ID:	Ubuntu
+Description:	Ubuntu 18.04.3 LTS
+Release:	18.04
+Codename:	bionic
+
+===== KERNEL =====
+Linux eirini-VirtualBox 5.0.0-37-generic #40~18.04.1-Ubuntu SMP Thu Nov 14 12:06:39 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+
+===== PYTHON =====
+Python 2.7.15+
+Python 3.6.8
+
+===== MININET =====
+2.3.0d6
+
+===== OVS =====
+ovs-vsctl (Open vSwitch) 2.9.2
+DB Schema 7.15.1
+
+===== RYU =====
+ryu-manager 4.15
+
+===== IPERF3 =====
+iperf 3.1.3
+Linux eirini-VirtualBox 5.0.0-37-generic #40~18.04.1-Ubuntu SMP Thu Nov 14 12:06:39 UTC 2019 x86_64
+Optional features available: CPU affinity setting, IPv6 flow label, TCP congestion algorithm setting, sendfile / zerocopy, socket pacing
+
+===== TRAFFIC CONTROL =====
+tc utility, iproute2-ss180129
+
+Saved: /home/eirini/sdn-zsm-poc/results/environment.txt
+
+================================================
+Campaign order 1: baseline run 001
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 001
+Run name : repeated_baseline_run001
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_001
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_001/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_001/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_001/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_001/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_001/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_001/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_001/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=001
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 001
+
+================================================
+Campaign order 2: closedloop run 001
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 001
+Run name : repeated_closedloop_run001
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_001
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_001/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_001/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_001/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_001/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_001/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_001/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_001/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=001
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 001
+
+================================================
+Campaign order 3: closedloop run 002
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 002
+Run name : repeated_closedloop_run002
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_002
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_002/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_002/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_002/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_002/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_002/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_002/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_002/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=002
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 002
+
+================================================
+Campaign order 4: baseline run 002
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 002
+Run name : repeated_baseline_run002
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_002
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_002/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_002/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_002/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_002/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_002/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_002/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_002/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=002
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 002
+
+================================================
+Campaign order 5: baseline run 003
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 003
+Run name : repeated_baseline_run003
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_003
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_003/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_003/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_003/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_003/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_003/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_003/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_003/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=003
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 003
+
+================================================
+Campaign order 6: closedloop run 003
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 003
+Run name : repeated_closedloop_run003
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_003
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_003/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_003/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_003/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_003/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_003/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_003/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_003/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=003
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 003
+
+================================================
+Campaign order 7: closedloop run 004
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 004
+Run name : repeated_closedloop_run004
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_004
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_004/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_004/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_004/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_004/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_004/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_004/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_004/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=004
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 004
+
+================================================
+Campaign order 8: baseline run 004
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 004
+Run name : repeated_baseline_run004
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_004
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_004/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_004/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_004/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_004/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_004/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_004/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_004/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=004
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 004
+
+================================================
+Campaign order 9: baseline run 005
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 005
+Run name : repeated_baseline_run005
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_005
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_005/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_005/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_005/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_005/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_005/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_005/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_005/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=005
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 005
+
+================================================
+Campaign order 10: closedloop run 005
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 005
+Run name : repeated_closedloop_run005
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_005
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_005/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_005/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_005/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_005/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_005/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_005/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_005/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=005
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 005
+
+================================================
+Campaign order 11: closedloop run 006
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 006
+Run name : repeated_closedloop_run006
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_006
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_006/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_006/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_006/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_006/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_006/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_006/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_006/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=006
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 006
+
+================================================
+Campaign order 12: baseline run 006
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 006
+Run name : repeated_baseline_run006
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_006
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_006/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_006/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_006/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_006/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_006/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_006/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_006/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=006
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 006
+
+================================================
+Campaign order 13: baseline run 007
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 007
+Run name : repeated_baseline_run007
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_007
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_007/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_007/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_007/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_007/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_007/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_007/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_007/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=007
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 007
+
+================================================
+Campaign order 14: closedloop run 007
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 007
+Run name : repeated_closedloop_run007
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=007
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 007
+
+================================================
+Campaign order 15: closedloop run 008
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 008
+Run name : repeated_closedloop_run008
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_008
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_008/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_008/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_008/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_008/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_008/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_008/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_008/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=008
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 008
+
+================================================
+Campaign order 16: baseline run 008
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 008
+Run name : repeated_baseline_run008
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_008
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_008/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_008/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_008/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_008/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_008/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_008/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_008/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=008
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 008
+
+================================================
+Campaign order 17: baseline run 009
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 009
+Run name : repeated_baseline_run009
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_009
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_009/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_009/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_009/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_009/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_009/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_009/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_009/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=009
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 009
+
+================================================
+Campaign order 18: closedloop run 009
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 009
+Run name : repeated_closedloop_run009
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_009
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_009/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_009/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_009/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_009/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_009/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_009/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_009/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=009
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 009
+
+================================================
+Campaign order 19: closedloop run 010
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 010
+Run name : repeated_closedloop_run010
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_010
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_010/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_010/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_010/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_010/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_010/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_010/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_010/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=010
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 010
+
+================================================
+Campaign order 20: baseline run 010
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 010
+Run name : repeated_baseline_run010
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_010
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_010/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_010/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_010/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_010/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_010/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_010/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_010/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=010
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 010
+
+================================================
+Campaign order 21: baseline run 011
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 011
+Run name : repeated_baseline_run011
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_011
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_011/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_011/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_011/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_011/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_011/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_011/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_011/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=011
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 011
+
+================================================
+Campaign order 22: closedloop run 011
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 011
+Run name : repeated_closedloop_run011
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_011
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_011/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_011/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_011/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_011/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_011/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_011/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_011/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=011
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 011
+
+================================================
+Campaign order 23: closedloop run 012
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 012
+Run name : repeated_closedloop_run012
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_012
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_012/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_012/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_012/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_012/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_012/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_012/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_012/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=012
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 012
+
+================================================
+Campaign order 24: baseline run 012
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 012
+Run name : repeated_baseline_run012
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_012
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_012/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_012/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_012/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_012/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_012/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_012/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_012/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=012
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 012
+
+================================================
+Campaign order 25: baseline run 013
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 013
+Run name : repeated_baseline_run013
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_013
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_013/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_013/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_013/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_013/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_013/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_013/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_013/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=013
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 013
+
+================================================
+Campaign order 26: closedloop run 013
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 013
+Run name : repeated_closedloop_run013
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_013
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_013/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_013/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_013/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_013/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_013/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_013/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_013/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=013
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 013
+
+================================================
+Campaign order 27: closedloop run 014
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 014
+Run name : repeated_closedloop_run014
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_014
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_014/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_014/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_014/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_014/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_014/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_014/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_014/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=014
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 014
+
+================================================
+Campaign order 28: baseline run 014
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 014
+Run name : repeated_baseline_run014
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_014
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_014/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_014/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_014/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_014/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_014/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_014/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_014/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=014
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 014
+
+================================================
+Campaign order 29: baseline run 015
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 015
+Run name : repeated_baseline_run015
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_015
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_015/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_015/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_015/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_015/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_015/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_015/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_015/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=015
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 015
+
+================================================
+Campaign order 30: closedloop run 015
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 015
+Run name : repeated_closedloop_run015
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_015
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_015/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_015/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_015/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_015/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_015/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_015/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_015/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=015
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 015
+
+================================================
+Campaign order 31: closedloop run 016
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 016
+Run name : repeated_closedloop_run016
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_016
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_016/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_016/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_016/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_016/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_016/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_016/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_016/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=016
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 016
+
+================================================
+Campaign order 32: baseline run 016
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 016
+Run name : repeated_baseline_run016
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_016
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_016/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_016/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_016/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_016/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_016/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_016/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_016/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=016
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 016
+
+================================================
+Campaign order 33: baseline run 017
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 017
+Run name : repeated_baseline_run017
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_017
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_017/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_017/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_017/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_017/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_017/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_017/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_017/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=017
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 017
+
+================================================
+Campaign order 34: closedloop run 017
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 017
+Run name : repeated_closedloop_run017
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_017
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_017/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_017/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_017/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_017/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_017/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_017/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_017/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=017
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 017
+
+================================================
+Campaign order 35: closedloop run 018
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 018
+Run name : repeated_closedloop_run018
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_018
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_018/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_018/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_018/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_018/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_018/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_018/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_018/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=018
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 018
+
+================================================
+Campaign order 36: baseline run 018
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 018
+Run name : repeated_baseline_run018
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_018
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_018/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_018/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_018/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_018/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_018/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_018/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_018/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=018
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 018
+
+================================================
+Campaign order 37: baseline run 019
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 019
+Run name : repeated_baseline_run019
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_019
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_019/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_019/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_019/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_019/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_019/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_019/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_019/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=019
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 019
+
+================================================
+Campaign order 38: closedloop run 019
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 019
+Run name : repeated_closedloop_run019
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_019
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_019/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_019/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_019/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_019/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_019/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_019/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_019/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=019
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 019
+
+================================================
+Campaign order 39: closedloop run 020
+================================================
+================================================
+Repeated-run experiment
+Scenario : closedloop
+Run ID   : 020
+Run name : repeated_closedloop_run020
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_020
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_020/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_020/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_020/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_020/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_020/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_020/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_020/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=closedloop
+run_id=020
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes
+[DONE] Completed closedloop run 020
+
+================================================
+Campaign order 40: baseline run 020
+================================================
+================================================
+Repeated-run experiment
+Scenario : baseline
+Run ID   : 020
+Run name : repeated_baseline_run020
+Run dir  : /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_020
+================================================
+[RUN] Refreshing sudo credentials...
+[RUN] Starting Mininet via pexpect...
+[MN] nodes
+[MN] net
+[MN] links
+[MN] dump
+[MN] sh sleep 5
+[MN] h1 ping -c 4 10.0.0.4
+[MN] h2 ping -c 4 10.0.0.3
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_020/pre_ovs_snapshot.txt
+[MN] h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_020/h4_server.txt 2>&1 &
+[MN] h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_020/h3_server.txt 2>&1 &
+[MN] sh sleep 2
+[MN] h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_020/ping.txt 2>&1 &
+[MN] h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_020/critical.json 2>&1 &
+[MN] sh sleep 8
+[MN] h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_020/background.json 2>&1 &
+[MN] sh sleep 15
+[MN] sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/baseline/run_020/after_action_ovs_snapshot.txt
+[MN] sh sleep 35
+[MN] exit
+===== VALIDATION =====
+scenario=baseline
+run_id=020
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=no
+cookie_c2_seen=no
+[DONE] Completed baseline run 020
+
+===== Running analysis =====
+Collected 40 runs
+Wrote /home/eirini/sdn-zsm-poc/results_repeated_runs/analysis/repeated_run_summary.csv
+Wrote /home/eirini/sdn-zsm-poc/results_repeated_runs/analysis/repeated_run_statistics.md
+
+===== Repeated-run experiment campaign complete =====
+End: 2026-07-19T09:29:24-04:00
+Results: /home/eirini/sdn-zsm-poc/results_repeated_runs

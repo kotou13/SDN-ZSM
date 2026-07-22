@@ -1,0 +1,62 @@
+timestamp_epoch,run,stage,message
+1784466618.392788,repeated_closedloop_run014,INIT,run=repeated_closedloop_run014 mode=CLOSED_LOOP_AUTOMATION threshold=7.0Mbps required_samples=2
+1784466622.023227,repeated_closedloop_run014,SDN,switch_disconnected dpid=None
+1784466622.450487,repeated_closedloop_run014,SDN,switch_connected dpid=1
+1784466622.545212,repeated_closedloop_run014,SDN,switch_connected dpid=2
+1784466622.624471,repeated_closedloop_run014,SDN,switch_connected dpid=3
+1784466622.682898,repeated_closedloop_run014,SDN,switch_connected dpid=4
+1784466622.684906,repeated_closedloop_run014,SDN,primary_rules_installed critical_path=s1-s2-s4 background_path=s1-s2-s4
+1784466625.398182,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.006Mbps threshold=7.000Mbps
+1784466627.398513,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.001Mbps threshold=7.000Mbps
+1784466629.398156,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.002Mbps threshold=7.000Mbps
+1784466631.400142,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.002Mbps threshold=7.000Mbps
+1784466633.400423,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.001Mbps threshold=7.000Mbps
+1784466635.401871,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466637.402840,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=1.494Mbps threshold=7.000Mbps
+1784466639.403105,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=4.899Mbps threshold=7.000Mbps
+1784466641.404447,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=4.890Mbps threshold=7.000Mbps
+1784466643.405023,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=4.898Mbps threshold=7.000Mbps
+1784466645.405681,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=5.935Mbps threshold=7.000Mbps
+1784466647.406047,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=9.949Mbps threshold=7.000Mbps
+1784466647.406259,repeated_closedloop_run014,ANALYZE,threshold_exceeded sample=1/2
+1784466649.406344,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=9.946Mbps threshold=7.000Mbps
+1784466649.406474,repeated_closedloop_run014,ANALYZE,threshold_exceeded sample=2/2
+1784466649.406519,repeated_closedloop_run014,ANALYZE,persistent_congestion_confirmed tx_rate=9.946Mbps
+1784466649.406560,repeated_closedloop_run014,DECIDE,policy_match=reroute_critical_flow_to_backup
+1784466649.408650,repeated_closedloop_run014,ACT,backup_rules_installed critical_path=s1-s3-s4 cookie=0xC2 priority=200
+1784466651.407447,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=9.381Mbps threshold=7.000Mbps
+1784466651.407580,repeated_closedloop_run014,ANALYZE,threshold_exceeded sample=3/2
+1784466653.408724,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=9.256Mbps threshold=7.000Mbps
+1784466653.409036,repeated_closedloop_run014,ANALYZE,threshold_exceeded sample=4/2
+1784466655.408962,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=9.244Mbps threshold=7.000Mbps
+1784466655.409089,repeated_closedloop_run014,ANALYZE,threshold_exceeded sample=5/2
+1784466657.410090,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=9.212Mbps threshold=7.000Mbps
+1784466657.410218,repeated_closedloop_run014,ANALYZE,threshold_exceeded sample=6/2
+1784466659.410037,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=9.245Mbps threshold=7.000Mbps
+1784466659.410177,repeated_closedloop_run014,ANALYZE,threshold_exceeded sample=7/2
+1784466661.410344,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=9.242Mbps threshold=7.000Mbps
+1784466661.410467,repeated_closedloop_run014,ANALYZE,threshold_exceeded sample=8/2
+1784466663.411967,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=9.210Mbps threshold=7.000Mbps
+1784466663.412098,repeated_closedloop_run014,ANALYZE,threshold_exceeded sample=9/2
+1784466665.412434,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=9.245Mbps threshold=7.000Mbps
+1784466665.412554,repeated_closedloop_run014,ANALYZE,threshold_exceeded sample=10/2
+1784466667.413680,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=9.246Mbps threshold=7.000Mbps
+1784466667.413819,repeated_closedloop_run014,ANALYZE,threshold_exceeded sample=11/2
+1784466669.413691,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=9.210Mbps threshold=7.000Mbps
+1784466669.413905,repeated_closedloop_run014,ANALYZE,threshold_exceeded sample=12/2
+1784466671.414566,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=2.316Mbps threshold=7.000Mbps
+1784466673.414966,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466675.415134,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466677.415300,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466679.416233,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466681.416317,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466683.416504,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466685.417896,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466687.418685,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466689.420267,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466691.420248,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466693.422019,repeated_closedloop_run014,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466695.219951,repeated_closedloop_run014,SDN,switch_disconnected dpid=4
+1784466695.231856,repeated_closedloop_run014,SDN,switch_disconnected dpid=1
+1784466695.239946,repeated_closedloop_run014,SDN,switch_disconnected dpid=3
+1784466695.260073,repeated_closedloop_run014,SDN,switch_disconnected dpid=2

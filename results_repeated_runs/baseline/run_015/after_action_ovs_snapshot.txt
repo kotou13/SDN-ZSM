@@ -1,0 +1,228 @@
+===== SNAPSHOT =====
+2026-07-19T09:13:44,161082321-04:00
+
+===== OVS DATABASE STATE =====
+4738cbc9-8ac5-43cb-9f35-9fa7b51b0103
+    Bridge "s4"
+        Controller "tcp:127.0.0.1:6653"
+            is_connected: true
+        fail_mode: secure
+        Port "s4-eth3"
+            Interface "s4-eth3"
+        Port "s4-eth4"
+            Interface "s4-eth4"
+        Port "s4"
+            Interface "s4"
+                type: internal
+        Port "s4-eth2"
+            Interface "s4-eth2"
+        Port "s4-eth1"
+            Interface "s4-eth1"
+    Bridge "s3"
+        Controller "tcp:127.0.0.1:6653"
+            is_connected: true
+        fail_mode: secure
+        Port "s3-eth1"
+            Interface "s3-eth1"
+        Port "s3-eth2"
+            Interface "s3-eth2"
+        Port "s3"
+            Interface "s3"
+                type: internal
+    Bridge "s2"
+        Controller "tcp:127.0.0.1:6653"
+            is_connected: true
+        fail_mode: secure
+        Port "s2"
+            Interface "s2"
+                type: internal
+        Port "s2-eth2"
+            Interface "s2-eth2"
+        Port "s2-eth1"
+            Interface "s2-eth1"
+    Bridge "s1"
+        Controller "tcp:127.0.0.1:6653"
+            is_connected: true
+        fail_mode: secure
+        Port "s1-eth4"
+            Interface "s1-eth4"
+        Port "s1-eth3"
+            Interface "s1-eth3"
+        Port "s1-eth2"
+            Interface "s1-eth2"
+        Port "s1"
+            Interface "s1"
+                type: internal
+        Port "s1-eth1"
+            Interface "s1-eth1"
+    ovs_version: "2.9.2"
+
+===== s1 FLOWS =====
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0xc1, duration=37.177s, table=0, n_packets=3779, n_bytes=10012950, priority=100,ip,nw_src=10.0.0.1,nw_dst=10.0.0.4 actions=output:3
+ cookie=0xc1, duration=37.177s, table=0, n_packets=3553, n_bytes=248274, priority=100,ip,nw_src=10.0.0.4,nw_dst=10.0.0.1 actions=output:1
+ cookie=0xb1, duration=37.177s, table=0, n_packets=12127, n_bytes=16968791, priority=100,ip,nw_src=10.0.0.2,nw_dst=10.0.0.3 actions=output:3
+ cookie=0xb1, duration=37.177s, table=0, n_packets=12, n_bytes=912, priority=100,ip,nw_src=10.0.0.3,nw_dst=10.0.0.2 actions=output:2
+ cookie=0x0, duration=37.419s, table=0, n_packets=59, n_bytes=6782, priority=0 actions=drop
+
+===== s1 PORTS =====
+OFPST_PORT reply (OF1.3) (xid=0x2): 5 ports
+  port LOCAL: rx pkts=0, bytes=0, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=0, bytes=0, drop=0, errs=0, coll=0
+           duration=37.460s
+  port  4: rx pkts=23, bytes=2870, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=23, bytes=2870, drop=0, errs=0, coll=0
+           duration=37.473s
+  port  1: rx pkts=3807, bytes=10062810, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=3591, bytes=252190, drop=0, errs=0, coll=0
+           duration=37.475s
+  port  2: rx pkts=12243, bytes=17118571, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=37, bytes=3962, drop=0, errs=0, coll=0
+           duration=37.476s
+  port  3: rx pkts=3602, bytes=253012, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=13381, bytes=23437075, drop=0, errs=0, coll=0
+           duration=37.473s
+
+===== s2 FLOWS =====
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0xc1, duration=37.181s, table=0, n_packets=3741, n_bytes=9932154, priority=100,ip,nw_src=10.0.0.1,nw_dst=10.0.0.4 actions=output:2
+ cookie=0xc1, duration=37.181s, table=0, n_packets=3555, n_bytes=248406, priority=100,ip,nw_src=10.0.0.4,nw_dst=10.0.0.1 actions=output:1
+ cookie=0xb1, duration=37.181s, table=0, n_packets=9509, n_bytes=13334259, priority=100,ip,nw_src=10.0.0.2,nw_dst=10.0.0.3 actions=output:2
+ cookie=0xb1, duration=37.181s, table=0, n_packets=12, n_bytes=912, priority=100,ip,nw_src=10.0.0.3,nw_dst=10.0.0.2 actions=output:1
+ cookie=0x0, duration=37.314s, table=0, n_packets=43, n_bytes=5474, priority=0 actions=drop
+
+===== s2 PORTS =====
+OFPST_PORT reply (OF1.3) (xid=0x2): 3 ports
+  port LOCAL: rx pkts=0, bytes=0, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=0, bytes=0, drop=0, errs=0, coll=0
+           duration=37.347s
+  port  1: rx pkts=13384, bytes=23440937, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=3602, bytes=253012, drop=0, errs=0, coll=0
+           duration=37.364s
+  port  2: rx pkts=3602, bytes=253012, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=13378, bytes=23432533, drop=0, errs=0, coll=0
+           duration=37.365s
+
+===== s3 FLOWS =====
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x0, duration=37.262s, table=0, n_packets=42, n_bytes=5384, priority=0 actions=drop
+
+===== s3 PORTS =====
+OFPST_PORT reply (OF1.3) (xid=0x2): 3 ports
+  port LOCAL: rx pkts=0, bytes=0, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=0, bytes=0, drop=0, errs=0, coll=0
+           duration=37.289s
+  port  1: rx pkts=23, bytes=2870, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=23, bytes=2870, drop=0, errs=0, coll=0
+           duration=37.297s
+  port  2: rx pkts=23, bytes=2870, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=22, bytes=2784, drop=0, errs=0, coll=0
+           duration=37.297s
+
+===== s4 FLOWS =====
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0xc1, duration=37.188s, table=0, n_packets=3740, n_bytes=9932056, priority=100,ip,nw_src=10.0.0.1,nw_dst=10.0.0.4 actions=output:2
+ cookie=0xc1, duration=37.188s, table=0, n_packets=3556, n_bytes=248472, priority=100,ip,nw_src=10.0.0.4,nw_dst=10.0.0.1 actions=output:3
+ cookie=0xb1, duration=37.188s, table=0, n_packets=9503, n_bytes=13325855, priority=100,ip,nw_src=10.0.0.2,nw_dst=10.0.0.3 actions=output:1
+ cookie=0xb1, duration=37.188s, table=0, n_packets=12, n_bytes=912, priority=100,ip,nw_src=10.0.0.3,nw_dst=10.0.0.2 actions=output:3
+ cookie=0x0, duration=37.188s, table=0, n_packets=57, n_bytes=6590, priority=0 actions=drop
+
+===== s4 PORTS =====
+OFPST_PORT reply (OF1.3) (xid=0x2): 5 ports
+  port LOCAL: rx pkts=0, bytes=0, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=0, bytes=0, drop=0, errs=0, coll=0
+           duration=37.217s
+  port  4: rx pkts=22, bytes=2784, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=23, bytes=2870, drop=0, errs=0, coll=0
+           duration=37.229s
+  port  1: rx pkts=22, bytes=1768, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=9633, bytes=13477739, drop=0, errs=0, coll=0
+           duration=37.229s
+  port  2: rx pkts=3577, bytes=250086, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=3775, bytes=9964734, drop=0, errs=0, coll=0
+           duration=37.229s
+  port  3: rx pkts=13384, bytes=23440937, drop=0, errs=0, frame=0, over=0, crc=0
+           tx pkts=3602, bytes=253012, drop=0, errs=0, coll=0
+           duration=37.229s
+
+===== TC QDISC =====
+qdisc noqueue 0: dev lo root refcnt 2 
+ Sent 0 bytes 0 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc fq_codel 0: dev enp0s3 root refcnt 2 limit 10240p flows 1024 quantum 1514 target 5.0ms interval 100.0ms memory_limit 32Mb ecn 
+ Sent 50779578 bytes 65800 pkt (dropped 0, overlimits 0 requeues 914) 
+ backlog 0b 0p requeues 914
+  maxpacket 33308 drop_overlimit 0 new_flow_count 40 ecn_mark 0
+  new_flows_len 0 old_flows_len 0
+qdisc htb 5: dev s1-eth1 root refcnt 2 r2q 10 default 1 direct_packets_stat 0 direct_qlen 1000
+ Sent 251834 bytes 3587 pkt (dropped 0, overlimits 3636 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 10: dev s1-eth1 parent 5:1 limit 100 delay 1.0ms
+ Sent 251834 bytes 3587 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc htb 5: dev s1-eth2 root refcnt 2 r2q 10 default 1 direct_packets_stat 0 direct_qlen 1000
+ Sent 3692 bytes 34 pkt (dropped 0, overlimits 34 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 10: dev s1-eth2 parent 5:1 limit 1000 delay 1.0ms
+ Sent 3692 bytes 34 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc htb 5: dev s2-eth1 root refcnt 2 r2q 10 default 1 direct_packets_stat 0 direct_qlen 1000
+ Sent 252832 bytes 3600 pkt (dropped 0, overlimits 6439 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 10: dev s2-eth1 parent 5:1 limit 100 delay 5.0ms
+ Sent 252832 bytes 3600 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc htb 5: dev s1-eth3 root refcnt 2 r2q 10 default 1 direct_packets_stat 0 direct_qlen 1000
+ Sent 23655671 bytes 16473 pkt (dropped 2623, overlimits 30812 requeues 0) 
+ backlog 154924b 100p requeues 0
+qdisc netem 10: dev s1-eth3 parent 5:1 limit 100 delay 5.0ms
+ Sent 23655671 bytes 16473 pkt (dropped 2623, overlimits 0 requeues 0) 
+ backlog 154924b 100p requeues 0
+qdisc htb 5: dev s4-eth3 root refcnt 2 r2q 10 default 1 direct_packets_stat 0 direct_qlen 1000
+ Sent 252746 bytes 3599 pkt (dropped 0, overlimits 6459 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 10: dev s4-eth3 parent 5:1 limit 100 delay 5.0ms
+ Sent 252746 bytes 3599 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc htb 5: dev s2-eth2 root refcnt 2 r2q 10 default 1 direct_packets_stat 0 direct_qlen 1000
+ Sent 23647177 bytes 16466 pkt (dropped 0, overlimits 28128 requeues 0) 
+ backlog 8404b 6p requeues 0
+qdisc netem 10: dev s2-eth2 parent 5:1 limit 100 delay 5.0ms
+ Sent 23647177 bytes 16466 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 8404b 6p requeues 0
+qdisc htb 5: dev s3-eth1 root refcnt 2 r2q 10 default 1 direct_packets_stat 0 direct_qlen 1000
+ Sent 2604 bytes 20 pkt (dropped 0, overlimits 20 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 10: dev s3-eth1 parent 5:1 limit 100 delay 5.0ms
+ Sent 2604 bytes 20 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc htb 5: dev s1-eth4 root refcnt 2 r2q 10 default 1 direct_packets_stat 0 direct_qlen 1000
+ Sent 2694 bytes 21 pkt (dropped 0, overlimits 21 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 10: dev s1-eth4 parent 5:1 limit 100 delay 5.0ms
+ Sent 2694 bytes 21 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc htb 5: dev s4-eth4 root refcnt 2 r2q 10 default 1 direct_packets_stat 0 direct_qlen 1000
+ Sent 2690 bytes 21 pkt (dropped 0, overlimits 21 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 10: dev s4-eth4 parent 5:1 limit 100 delay 5.0ms
+ Sent 2690 bytes 21 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc htb 5: dev s3-eth2 root refcnt 2 r2q 10 default 1 direct_packets_stat 0 direct_qlen 1000
+ Sent 2604 bytes 20 pkt (dropped 0, overlimits 20 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 10: dev s3-eth2 parent 5:1 limit 100 delay 5.0ms
+ Sent 2604 bytes 20 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc htb 5: dev s4-eth1 root refcnt 2 r2q 10 default 1 direct_packets_stat 0 direct_qlen 1000
+ Sent 13480501 bytes 9632 pkt (dropped 0, overlimits 11207 requeues 0) 
+ backlog 1514b 1p requeues 0
+qdisc netem 10: dev s4-eth1 parent 5:1 limit 1000 delay 1.0ms
+ Sent 13480501 bytes 9632 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 1514b 1p requeues 0
+qdisc htb 5: dev s4-eth2 root refcnt 2 r2q 10 default 1 direct_packets_stat 0 direct_qlen 1000
+ Sent 10167856 bytes 6854 pkt (dropped 0, overlimits 3838 requeues 0) 
+ backlog 0b 0p requeues 0
+qdisc netem 10: dev s4-eth2 parent 5:1 limit 1000 delay 1.0ms
+ Sent 10167856 bytes 6854 pkt (dropped 0, overlimits 0 requeues 0) 
+ backlog 0b 0p requeues 0

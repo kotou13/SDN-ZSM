@@ -1,0 +1,111 @@
+(5.00Mbit 1ms delay) (5.00Mbit 1ms delay) (100.00Mbit 1ms delay) (100.00Mbit 1ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) (100.00Mbit 1ms delay) (100.00Mbit 1ms delay) (100.00Mbit 1ms delay) (100.00Mbit 1ms delay) *** Starting network
+*** Configuring hosts
+h1 h2 h3 h4 
+*** Starting controller
+c0 
+*** Starting 4 switches
+s1 (5.00Mbit 1ms delay) (100.00Mbit 1ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) s2 (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) s3 (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) s4 (100.00Mbit 1ms delay) (100.00Mbit 1ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) ...(5.00Mbit 1ms delay) (100.00Mbit 1ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) (100.00Mbit 1ms delay) (100.00Mbit 1ms delay) (10.00Mbit 5ms delay) (10.00Mbit 5ms delay) 
+
+*** SDN/ZSM PoC topology started
+*** Critical flow : h1 (10.0.0.1) -> h4 (10.0.0.4)
+*** Background    : h2 (10.0.0.2) -> h3 (10.0.0.3)
+*** Primary path  : s1 -> s2 -> s4
+*** Backup path   : s1 -> s3 -> s4
+*** Monitored link: s1 port 3 -> s2
+*** Run 'wait' before the first test if needed.
+
+*** Starting CLI:
+mininet> nodes
+nodes
+available nodes are: 
+c0 h1 h2 h3 h4 s1 s2 s3 s4
+mininet> net
+net
+h1 h1-eth0:s1-eth1
+h2 h2-eth0:s1-eth2
+h3 h3-eth0:s4-eth1
+h4 h4-eth0:s4-eth2
+s1 lo:  s1-eth1:h1-eth0 s1-eth2:h2-eth0 s1-eth3:s2-eth1 s1-eth4:s3-eth1
+s2 lo:  s2-eth1:s1-eth3 s2-eth2:s4-eth3
+s3 lo:  s3-eth1:s1-eth4 s3-eth2:s4-eth4
+s4 lo:  s4-eth1:h3-eth0 s4-eth2:h4-eth0 s4-eth3:s2-eth2 s4-eth4:s3-eth2
+c0
+mininet> links
+links
+h1-eth0<->s1-eth1 (OK OK) 
+h2-eth0<->s1-eth2 (OK OK) 
+s1-eth3<->s2-eth1 (OK OK) 
+s2-eth2<->s4-eth3 (OK OK) 
+s1-eth4<->s3-eth1 (OK OK) 
+s3-eth2<->s4-eth4 (OK OK) 
+h3-eth0<->s4-eth1 (OK OK) 
+h4-eth0<->s4-eth2 (OK OK) 
+mininet> dump
+dump
+<Host h1: h1-eth0:10.0.0.1 pid=21538> 
+<Host h2: h2-eth0:10.0.0.2 pid=21540> 
+<Host h3: h3-eth0:10.0.0.3 pid=21542> 
+<Host h4: h4-eth0:10.0.0.4 pid=21544> 
+<OVSSwitch s1: lo:127.0.0.1,s1-eth1:None,s1-eth2:None,s1-eth3:None,s1-eth4:None pid=21549> 
+<OVSSwitch s2: lo:127.0.0.1,s2-eth1:None,s2-eth2:None pid=21552> 
+<OVSSwitch s3: lo:127.0.0.1,s3-eth1:None,s3-eth2:None pid=21555> 
+<OVSSwitch s4: lo:127.0.0.1,s4-eth1:None,s4-eth2:None,s4-eth3:None,s4-eth4:None pid=21558> 
+<RemoteController c0: 127.0.0.1:6653 pid=21532> 
+mininet> sh sleep 5
+sh sleep 5
+mininet> h1 ping -c 4 10.0.0.4
+h1 ping -c 4 10.0.0.4
+PING 10.0.0.4 (10.0.0.4) 56(84) bytes of data.
+64 bytes from 10.0.0.4: icmp_seq=1 ttl=64 time=25.5 ms
+64 bytes from 10.0.0.4: icmp_seq=2 ttl=64 time=25.3 ms
+64 bytes from 10.0.0.4: icmp_seq=3 ttl=64 time=24.3 ms
+64 bytes from 10.0.0.4: icmp_seq=4 ttl=64 time=24.6 ms
+
+--- 10.0.0.4 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3003ms
+rtt min/avg/max/mdev = 24.355/24.980/25.567/0.523 ms
+mininet> h2 ping -c 4 10.0.0.3
+h2 ping -c 4 10.0.0.3
+PING 10.0.0.3 (10.0.0.3) 56(84) bytes of data.
+64 bytes from 10.0.0.3: icmp_seq=1 ttl=64 time=25.8 ms
+64 bytes from 10.0.0.3: icmp_seq=2 ttl=64 time=24.8 ms
+64 bytes from 10.0.0.3: icmp_seq=3 ttl=64 time=24.4 ms
+64 bytes from 10.0.0.3: icmp_seq=4 ttl=64 time=25.2 ms
+
+--- 10.0.0.3 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3004ms
+rtt min/avg/max/mdev = 24.477/25.106/25.850/0.543 ms
+mininet> sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/pre_ovs_snapshot.txt
+sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/ressults_repeated_runs/closedloop/run_007/pre_ovs_snapshot.txt
+mininet> h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/h4_server.txt 2>&1 &
+h4 iperf3 -s -1 -p 5001 > /home/eirini/sdn-zsm-poc/results_repeated_runss/closedloop/run_007/h4_server.txt 2>&1 &
+mininet> h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/h3_server.txt 2>&1 &
+h3 iperf3 -s -1 -p 5002 > /home/eirini/sdn-zsm-poc/results_repeated_runss/closedloop/run_007/h3_server.txt 2>&1 &
+mininet> sh sleep 2
+sh sleep 2
+mininet> h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/ping.txt 2>&1 &
+h1 ping -D -i 0.2 -c 220 10.0.0.4 > /home/eirini/sdn-zsm-poc/results_reppeated_runs/closedloop/run_007/ping.txt 2>&1 &
+mininet> h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/critical.json 2>&1 &
+h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 -J > /home/eirini/sdn-zsm-poc/rresults_repeated_runs/closedloop/run_007/critical.json 2>&1 &
+mininet> sh sleep 8
+sh sleep 8
+mininet> h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/background.json 2>&1 &
+h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 -J > /home/eirini/sdn--zsm-poc/results_repeated_runs/closedloop/run_007/background.json 2>&1 &
+mininet> sh sleep 15
+sh sleep 15
+mininet> sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/results_repeated_runs/closedloop/run_007/after_action_ovs_snapshot.txt
+sh bash ./experiments/snapshot_ovs_state.sh /home/eirini/sdn-zsm-poc/ressults_repeated_runs/closedloop/run_007/after_action_ovs_snapshot.txt
+mininet> sh sleep 35
+sh sleep 35
+mininet> exit
+exit
+*** Stopping network
+*** Stopping 1 controllers
+c0 
+*** Stopping 8 links
+........
+*** Stopping 4 switches
+s1 s2 s3 s4 
+*** Stopping 4 hosts
+h1 h2 h3 h4 
+*** Done

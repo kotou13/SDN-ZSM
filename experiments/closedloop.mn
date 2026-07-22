@@ -1,0 +1,22 @@
+nodes
+net
+links
+dump
+
+h1 ping -c 4 10.0.0.4
+h2 ping -c 4 10.0.0.3
+
+h4 iperf3 -s -1 -p 5001 > results/closedloop_h4_server.txt 2>&1 &
+h3 iperf3 -s -1 -p 5002 > results/closedloop_h3_server.txt 2>&1 &
+
+h1 ping -D -i 0.2 -c 220 10.0.0.4 > results/closedloop_ping.txt 2>&1 &
+
+sh date +%s.%N | tee results/closedloop_critical_start_epoch.txt
+h1 iperf3 -c 10.0.0.4 -p 5001 -t 45 -i 1 > results/closedloop_critical.txt 2>&1 &
+
+sh sleep 8
+
+sh date +%s.%N | tee results/closedloop_background_start_epoch.txt
+h2 iperf3 -c 10.0.0.3 -p 5002 -u -b 9M -t 25 -i 1 > results/closedloop_background.txt 2>&1 &
+
+sh echo "CLOSED-LOOP traffic started. Watch the controller for [OBSERVE] [ANALYZE] [DECIDE] [ACT]."

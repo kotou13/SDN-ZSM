@@ -1,0 +1,35 @@
+-----------------------------------------------------------
+Server listening on 5002
+-----------------------------------------------------------
+Accepted connection from 10.0.0.2, port 45214
+[  5] local 10.0.0.3 port 5002 connected to 10.0.0.2 port 60821
+[ ID] Interval           Transfer     Bandwidth       Jitter    Lost/Total Datagrams
+[  5]   0.00-1.00   sec   528 KBytes  4.33 Mbits/sec  10.860 ms  37/103 (36%)  
+[  5]   1.00-2.00   sec   552 KBytes  4.52 Mbits/sec  11.102 ms  70/139 (50%)  
+[  5]   2.00-3.00   sec   864 KBytes  7.08 Mbits/sec  10.623 ms  32/140 (23%)  
+[  5]   3.00-4.00   sec   824 KBytes  6.75 Mbits/sec  11.141 ms  34/137 (25%)  
+[  5]   4.00-5.00   sec   960 KBytes  7.86 Mbits/sec  15.201 ms  23/143 (16%)  
+[  5]   5.00-6.00   sec  1.09 MBytes  9.18 Mbits/sec  13.202 ms  0/140 (0%)  
+[  5]   6.00-7.00   sec  1.07 MBytes  8.98 Mbits/sec  13.119 ms  0/137 (0%)  
+[  5]   7.00-8.00   sec  1.07 MBytes  8.98 Mbits/sec  13.703 ms  0/137 (0%)  
+[  5]   8.00-9.00   sec  1.07 MBytes  8.98 Mbits/sec  13.673 ms  0/137 (0%)  
+[  5]   9.00-10.00  sec  1.08 MBytes  9.05 Mbits/sec  13.121 ms  0/138 (0%)  
+[  5]  10.00-11.00  sec  1.08 MBytes  9.04 Mbits/sec  13.261 ms  0/138 (0%)  
+[  5]  11.00-12.00  sec  1.07 MBytes  8.98 Mbits/sec  13.218 ms  0/137 (0%)  
+[  5]  12.00-13.00  sec  1.07 MBytes  8.98 Mbits/sec  13.135 ms  0/137 (0%)  
+[  5]  13.00-14.00  sec  1.08 MBytes  9.04 Mbits/sec  13.262 ms  0/138 (0%)  
+[  5]  14.00-15.00  sec  1.06 MBytes  8.91 Mbits/sec  13.590 ms  0/136 (0%)  
+[  5]  15.00-16.00  sec  1.08 MBytes  9.04 Mbits/sec  13.117 ms  0/138 (0%)  
+[  5]  16.00-17.00  sec  1.08 MBytes  9.04 Mbits/sec  13.266 ms  0/138 (0%)  
+[  5]  17.00-18.00  sec  1.07 MBytes  8.98 Mbits/sec  13.221 ms  0/137 (0%)  
+[  5]  18.00-19.00  sec  1.07 MBytes  8.98 Mbits/sec  13.153 ms  0/137 (0%)  
+[  5]  19.00-20.00  sec  1.08 MBytes  9.04 Mbits/sec  13.262 ms  0/138 (0%)  
+[  5]  20.00-21.00  sec  1.06 MBytes  8.91 Mbits/sec  13.663 ms  0/136 (0%)  
+[  5]  21.00-22.00  sec  1.08 MBytes  9.04 Mbits/sec  13.141 ms  0/138 (0%)  
+[  5]  22.00-23.00  sec  1.08 MBytes  9.04 Mbits/sec  13.276 ms  0/138 (0%)  
+[  5]  23.00-24.00  sec  1.07 MBytes  8.98 Mbits/sec  13.228 ms  0/137 (0%)  
+[  5]  24.00-25.00  sec  1.07 MBytes  8.98 Mbits/sec  13.122 ms  0/137 (0%)  
+[  5]  25.00-25.07  sec  80.0 KBytes  8.83 Mbits/sec  15.098 ms  0/10 (0%)  
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bandwidth       Jitter    Lost/Total Datagrams
+[  5]   0.00-25.07  sec  0.00 Bytes  0.00 bits/sec  15.098 ms  196/3421 (5.7%)  

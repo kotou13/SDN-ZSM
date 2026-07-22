@@ -1,0 +1,15 @@
+{
+  "scenario": "closedloop",
+  "run_id": "010",
+  "run_name": "repeated_closedloop_run010",
+  "automation_enabled": true,
+  "critical_duration_sec": 45,
+  "background_duration_sec": 25,
+  "background_udp_rate": "9M",
+  "threshold_mbps": 7,
+  "polling_interval_sec": 2,
+  "critical_start_delay_sec": 0,
+  "background_start_delay_sec": 8,
+  "cleanup_before_run": true,
+  "mininet_interaction_status": 0
+}

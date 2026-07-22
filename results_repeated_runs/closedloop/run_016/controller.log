@@ -1,0 +1,65 @@
+loading app controller.zsm_closed_loop_py2
+loading app ryu.controller.ofp_handler
+instantiating app ryu.controller.ofp_handler of OFPHandler
+instantiating app controller.zsm_closed_loop_py2 of ZSMClosedLoop
+[INIT] 1784466946.842914 run=repeated_closedloop_run016 mode=CLOSED_LOOP_AUTOMATION threshold=7.0Mbps required_samples=2
+[SDN] 1784466950.471137 switch_disconnected dpid=None
+[SDN] 1784466950.856993 switch_connected dpid=1
+[SDN] 1784466950.973544 switch_connected dpid=2
+[SDN] 1784466951.048225 switch_connected dpid=3
+[SDN] 1784466951.132548 switch_connected dpid=4
+[SDN] 1784466951.134512 primary_rules_installed critical_path=s1-s2-s4 background_path=s1-s2-s4
+[OBSERVE] 1784466953.847868 dpid=1 port=3 tx_rate=0.006Mbps threshold=7.000Mbps
+[OBSERVE] 1784466955.848545 dpid=1 port=3 tx_rate=0.001Mbps threshold=7.000Mbps
+[OBSERVE] 1784466957.848641 dpid=1 port=3 tx_rate=0.002Mbps threshold=7.000Mbps
+[OBSERVE] 1784466959.848908 dpid=1 port=3 tx_rate=0.002Mbps threshold=7.000Mbps
+[OBSERVE] 1784466961.850259 dpid=1 port=3 tx_rate=0.001Mbps threshold=7.000Mbps
+[OBSERVE] 1784466963.851247 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784466965.851727 dpid=1 port=3 tx_rate=1.518Mbps threshold=7.000Mbps
+[OBSERVE] 1784466967.852597 dpid=1 port=3 tx_rate=4.898Mbps threshold=7.000Mbps
+[OBSERVE] 1784466969.853249 dpid=1 port=3 tx_rate=4.892Mbps threshold=7.000Mbps
+[OBSERVE] 1784466971.853770 dpid=1 port=3 tx_rate=4.886Mbps threshold=7.000Mbps
+[OBSERVE] 1784466973.853939 dpid=1 port=3 tx_rate=5.964Mbps threshold=7.000Mbps
+[OBSERVE] 1784466975.854753 dpid=1 port=3 tx_rate=9.956Mbps threshold=7.000Mbps
+[ANALYZE] 1784466975.854896 threshold_exceeded sample=1/2
+[OBSERVE] 1784466977.855706 dpid=1 port=3 tx_rate=9.936Mbps threshold=7.000Mbps
+[ANALYZE] 1784466977.855923 threshold_exceeded sample=2/2
+[ANALYZE] 1784466977.855973 persistent_congestion_confirmed tx_rate=9.936Mbps
+[DECIDE] 1784466977.856012 policy_match=reroute_critical_flow_to_backup
+[ACT] 1784466977.857396 backup_rules_installed critical_path=s1-s3-s4 cookie=0xC2 priority=200
+[OBSERVE] 1784466979.856984 dpid=1 port=3 tx_rate=9.384Mbps threshold=7.000Mbps
+[ANALYZE] 1784466979.857116 threshold_exceeded sample=3/2
+[OBSERVE] 1784466981.858204 dpid=1 port=3 tx_rate=9.245Mbps threshold=7.000Mbps
+[ANALYZE] 1784466981.858336 threshold_exceeded sample=4/2
+[OBSERVE] 1784466983.858639 dpid=1 port=3 tx_rate=9.246Mbps threshold=7.000Mbps
+[ANALYZE] 1784466983.858770 threshold_exceeded sample=5/2
+[OBSERVE] 1784466985.859557 dpid=1 port=3 tx_rate=9.213Mbps threshold=7.000Mbps
+[ANALYZE] 1784466985.859681 threshold_exceeded sample=6/2
+[OBSERVE] 1784466987.860679 dpid=1 port=3 tx_rate=9.246Mbps threshold=7.000Mbps
+[ANALYZE] 1784466987.860807 threshold_exceeded sample=7/2
+[OBSERVE] 1784466989.861648 dpid=1 port=3 tx_rate=9.240Mbps threshold=7.000Mbps
+[ANALYZE] 1784466989.861775 threshold_exceeded sample=8/2
+[OBSERVE] 1784466991.862353 dpid=1 port=3 tx_rate=9.214Mbps threshold=7.000Mbps
+[ANALYZE] 1784466991.862481 threshold_exceeded sample=9/2
+[OBSERVE] 1784466993.863029 dpid=1 port=3 tx_rate=9.248Mbps threshold=7.000Mbps
+[ANALYZE] 1784466993.863157 threshold_exceeded sample=10/2
+[OBSERVE] 1784466995.864000 dpid=1 port=3 tx_rate=9.246Mbps threshold=7.000Mbps
+[ANALYZE] 1784466995.864362 threshold_exceeded sample=11/2
+[OBSERVE] 1784466997.865396 dpid=1 port=3 tx_rate=9.207Mbps threshold=7.000Mbps
+[ANALYZE] 1784466997.865522 threshold_exceeded sample=12/2
+[OBSERVE] 1784466999.865688 dpid=1 port=3 tx_rate=2.255Mbps threshold=7.000Mbps
+[OBSERVE] 1784467001.866437 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784467003.866667 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784467005.866933 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784467007.867474 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784467009.868250 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784467011.868616 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784467013.868523 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784467015.869622 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784467017.870875 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784467019.871804 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784467021.873016 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[SDN] 1784467023.903554 switch_disconnected dpid=4
+[SDN] 1784467023.915709 switch_disconnected dpid=1
+[SDN] 1784467023.923836 switch_disconnected dpid=3
+[SDN] 1784467023.944071 switch_disconnected dpid=2

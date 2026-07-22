@@ -1,0 +1,71 @@
+timestamp_epoch,run,stage,message
+1784466044.314134,repeated_baseline_run010,INIT,run=repeated_baseline_run010 mode=BASELINE_NO_AUTOMATION threshold=7.0Mbps required_samples=2
+1784466047.948385,repeated_baseline_run010,SDN,switch_disconnected dpid=None
+1784466048.366966,repeated_baseline_run010,SDN,switch_connected dpid=1
+1784466048.446827,repeated_baseline_run010,SDN,switch_connected dpid=2
+1784466048.530351,repeated_baseline_run010,SDN,switch_connected dpid=3
+1784466048.574911,repeated_baseline_run010,SDN,switch_connected dpid=4
+1784466048.576910,repeated_baseline_run010,SDN,primary_rules_installed critical_path=s1-s2-s4 background_path=s1-s2-s4
+1784466051.318351,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=0.006Mbps threshold=7.000Mbps
+1784466053.318631,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=0.001Mbps threshold=7.000Mbps
+1784466055.318941,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=0.002Mbps threshold=7.000Mbps
+1784466057.319966,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=0.002Mbps threshold=7.000Mbps
+1784466059.320797,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=0.001Mbps threshold=7.000Mbps
+1784466061.321410,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=0.001Mbps threshold=7.000Mbps
+1784466063.322741,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=1.564Mbps threshold=7.000Mbps
+1784466065.322957,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=4.893Mbps threshold=7.000Mbps
+1784466067.323746,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=4.897Mbps threshold=7.000Mbps
+1784466069.324161,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=4.887Mbps threshold=7.000Mbps
+1784466071.325006,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=6.009Mbps threshold=7.000Mbps
+1784466073.325413,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=9.958Mbps threshold=7.000Mbps
+1784466073.325559,repeated_baseline_run010,ANALYZE,threshold_exceeded sample=1/2
+1784466075.326367,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=9.938Mbps threshold=7.000Mbps
+1784466075.326492,repeated_baseline_run010,ANALYZE,threshold_exceeded sample=2/2
+1784466075.326631,repeated_baseline_run010,ANALYZE,persistent_congestion_confirmed tx_rate=9.938Mbps
+1784466075.326691,repeated_baseline_run010,DECIDE,congestion_detected_but_automatic_execution_disabled
+1784466077.327046,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=9.953Mbps threshold=7.000Mbps
+1784466077.327279,repeated_baseline_run010,ANALYZE,threshold_exceeded sample=3/2
+1784466077.327334,repeated_baseline_run010,ANALYZE,persistent_congestion_confirmed tx_rate=9.953Mbps
+1784466079.327861,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=9.947Mbps threshold=7.000Mbps
+1784466079.328085,repeated_baseline_run010,ANALYZE,threshold_exceeded sample=4/2
+1784466079.328140,repeated_baseline_run010,ANALYZE,persistent_congestion_confirmed tx_rate=9.947Mbps
+1784466081.328727,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=9.945Mbps threshold=7.000Mbps
+1784466081.328857,repeated_baseline_run010,ANALYZE,threshold_exceeded sample=5/2
+1784466081.328899,repeated_baseline_run010,ANALYZE,persistent_congestion_confirmed tx_rate=9.945Mbps
+1784466083.329009,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=9.952Mbps threshold=7.000Mbps
+1784466083.329167,repeated_baseline_run010,ANALYZE,threshold_exceeded sample=6/2
+1784466083.329218,repeated_baseline_run010,ANALYZE,persistent_congestion_confirmed tx_rate=9.952Mbps
+1784466085.328941,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=9.963Mbps threshold=7.000Mbps
+1784466085.329172,repeated_baseline_run010,ANALYZE,threshold_exceeded sample=7/2
+1784466085.329226,repeated_baseline_run010,ANALYZE,persistent_congestion_confirmed tx_rate=9.963Mbps
+1784466087.329672,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=9.936Mbps threshold=7.000Mbps
+1784466087.329802,repeated_baseline_run010,ANALYZE,threshold_exceeded sample=8/2
+1784466087.329843,repeated_baseline_run010,ANALYZE,persistent_congestion_confirmed tx_rate=9.936Mbps
+1784466089.329881,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=9.954Mbps threshold=7.000Mbps
+1784466089.330008,repeated_baseline_run010,ANALYZE,threshold_exceeded sample=9/2
+1784466089.330050,repeated_baseline_run010,ANALYZE,persistent_congestion_confirmed tx_rate=9.954Mbps
+1784466091.330868,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=9.946Mbps threshold=7.000Mbps
+1784466091.330993,repeated_baseline_run010,ANALYZE,threshold_exceeded sample=10/2
+1784466091.331034,repeated_baseline_run010,ANALYZE,persistent_congestion_confirmed tx_rate=9.946Mbps
+1784466093.331451,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=9.943Mbps threshold=7.000Mbps
+1784466093.331576,repeated_baseline_run010,ANALYZE,threshold_exceeded sample=11/2
+1784466093.331618,repeated_baseline_run010,ANALYZE,persistent_congestion_confirmed tx_rate=9.943Mbps
+1784466095.331975,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=9.949Mbps threshold=7.000Mbps
+1784466095.332196,repeated_baseline_run010,ANALYZE,threshold_exceeded sample=12/2
+1784466095.332252,repeated_baseline_run010,ANALYZE,persistent_congestion_confirmed tx_rate=9.949Mbps
+1784466097.332410,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=6.249Mbps threshold=7.000Mbps
+1784466099.332712,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=4.887Mbps threshold=7.000Mbps
+1784466101.332808,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=4.899Mbps threshold=7.000Mbps
+1784466103.333762,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=4.891Mbps threshold=7.000Mbps
+1784466105.334605,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=4.897Mbps threshold=7.000Mbps
+1784466107.334870,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=4.893Mbps threshold=7.000Mbps
+1784466109.336661,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=2.982Mbps threshold=7.000Mbps
+1784466111.337429,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466113.338384,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466115.339738,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466117.340980,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466119.341575,repeated_baseline_run010,OBSERVE,dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+1784466121.611784,repeated_baseline_run010,SDN,switch_disconnected dpid=4
+1784466121.620056,repeated_baseline_run010,SDN,switch_disconnected dpid=1
+1784466121.632520,repeated_baseline_run010,SDN,switch_disconnected dpid=3
+1784466121.652547,repeated_baseline_run010,SDN,switch_disconnected dpid=2

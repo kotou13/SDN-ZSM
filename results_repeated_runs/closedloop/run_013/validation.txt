@@ -1,0 +1,11 @@
+===== VALIDATION =====
+scenario=closedloop
+run_id=013
+critical_json_valid=yes
+background_json_valid=yes
+events_csv_present=yes
+telemetry_csv_present=yes
+pre_snapshot_present=yes
+after_snapshot_present=yes
+act_seen=yes
+cookie_c2_seen=yes

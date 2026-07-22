@@ -1,0 +1,74 @@
+loading app controller.zsm_closed_loop_py2
+loading app ryu.controller.ofp_handler
+instantiating app ryu.controller.ofp_handler of OFPHandler
+instantiating app controller.zsm_closed_loop_py2 of ZSMClosedLoop
+[INIT] 1784465715.118991 run=repeated_baseline_run008 mode=BASELINE_NO_AUTOMATION threshold=7.0Mbps required_samples=2
+[SDN] 1784465718.706002 switch_disconnected dpid=None
+[SDN] 1784465719.116170 switch_connected dpid=1
+[SDN] 1784465719.202306 switch_connected dpid=2
+[SDN] 1784465719.275260 switch_connected dpid=3
+[SDN] 1784465719.369966 switch_connected dpid=4
+[SDN] 1784465719.372055 primary_rules_installed critical_path=s1-s2-s4 background_path=s1-s2-s4
+[OBSERVE] 1784465722.123975 dpid=1 port=3 tx_rate=0.006Mbps threshold=7.000Mbps
+[OBSERVE] 1784465724.124705 dpid=1 port=3 tx_rate=0.001Mbps threshold=7.000Mbps
+[OBSERVE] 1784465726.124296 dpid=1 port=3 tx_rate=0.002Mbps threshold=7.000Mbps
+[OBSERVE] 1784465728.124602 dpid=1 port=3 tx_rate=0.002Mbps threshold=7.000Mbps
+[OBSERVE] 1784465730.125692 dpid=1 port=3 tx_rate=0.001Mbps threshold=7.000Mbps
+[OBSERVE] 1784465732.126623 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784465734.128142 dpid=1 port=3 tx_rate=1.630Mbps threshold=7.000Mbps
+[OBSERVE] 1784465736.128301 dpid=1 port=3 tx_rate=4.888Mbps threshold=7.000Mbps
+[OBSERVE] 1784465738.129272 dpid=1 port=3 tx_rate=4.897Mbps threshold=7.000Mbps
+[OBSERVE] 1784465740.129542 dpid=1 port=3 tx_rate=4.887Mbps threshold=7.000Mbps
+[OBSERVE] 1784465742.130583 dpid=1 port=3 tx_rate=6.086Mbps threshold=7.000Mbps
+[OBSERVE] 1784465744.131917 dpid=1 port=3 tx_rate=9.943Mbps threshold=7.000Mbps
+[ANALYZE] 1784465744.132043 threshold_exceeded sample=1/2
+[OBSERVE] 1784465746.131835 dpid=1 port=3 tx_rate=9.941Mbps threshold=7.000Mbps
+[ANALYZE] 1784465746.131956 threshold_exceeded sample=2/2
+[ANALYZE] 1784465746.131998 persistent_congestion_confirmed tx_rate=9.941Mbps
+[DECIDE] 1784465746.132035 congestion_detected_but_automatic_execution_disabled
+[OBSERVE] 1784465748.133126 dpid=1 port=3 tx_rate=9.951Mbps threshold=7.000Mbps
+[ANALYZE] 1784465748.133255 threshold_exceeded sample=3/2
+[ANALYZE] 1784465748.133299 persistent_congestion_confirmed tx_rate=9.951Mbps
+[OBSERVE] 1784465750.133630 dpid=1 port=3 tx_rate=9.941Mbps threshold=7.000Mbps
+[ANALYZE] 1784465750.133754 threshold_exceeded sample=4/2
+[ANALYZE] 1784465750.133899 persistent_congestion_confirmed tx_rate=9.941Mbps
+[OBSERVE] 1784465752.134598 dpid=1 port=3 tx_rate=9.953Mbps threshold=7.000Mbps
+[ANALYZE] 1784465752.134728 threshold_exceeded sample=5/2
+[ANALYZE] 1784465752.134773 persistent_congestion_confirmed tx_rate=9.953Mbps
+[OBSERVE] 1784465754.135320 dpid=1 port=3 tx_rate=9.937Mbps threshold=7.000Mbps
+[ANALYZE] 1784465754.135453 threshold_exceeded sample=6/2
+[ANALYZE] 1784465754.135499 persistent_congestion_confirmed tx_rate=9.937Mbps
+[OBSERVE] 1784465756.135906 dpid=1 port=3 tx_rate=9.948Mbps threshold=7.000Mbps
+[ANALYZE] 1784465756.136038 threshold_exceeded sample=7/2
+[ANALYZE] 1784465756.136085 persistent_congestion_confirmed tx_rate=9.948Mbps
+[OBSERVE] 1784465758.136941 dpid=1 port=3 tx_rate=9.948Mbps threshold=7.000Mbps
+[ANALYZE] 1784465758.137069 threshold_exceeded sample=8/2
+[ANALYZE] 1784465758.137114 persistent_congestion_confirmed tx_rate=9.948Mbps
+[OBSERVE] 1784465760.138048 dpid=1 port=3 tx_rate=9.947Mbps threshold=7.000Mbps
+[ANALYZE] 1784465760.138340 threshold_exceeded sample=9/2
+[ANALYZE] 1784465760.138397 persistent_congestion_confirmed tx_rate=9.947Mbps
+[OBSERVE] 1784465762.138430 dpid=1 port=3 tx_rate=9.951Mbps threshold=7.000Mbps
+[ANALYZE] 1784465762.138634 threshold_exceeded sample=10/2
+[ANALYZE] 1784465762.138688 persistent_congestion_confirmed tx_rate=9.951Mbps
+[OBSERVE] 1784465764.139402 dpid=1 port=3 tx_rate=9.951Mbps threshold=7.000Mbps
+[ANALYZE] 1784465764.139525 threshold_exceeded sample=11/2
+[ANALYZE] 1784465764.139567 persistent_congestion_confirmed tx_rate=9.951Mbps
+[OBSERVE] 1784465766.140692 dpid=1 port=3 tx_rate=9.942Mbps threshold=7.000Mbps
+[ANALYZE] 1784465766.140816 threshold_exceeded sample=12/2
+[ANALYZE] 1784465766.140862 persistent_congestion_confirmed tx_rate=9.942Mbps
+[OBSERVE] 1784465768.142295 dpid=1 port=3 tx_rate=6.201Mbps threshold=7.000Mbps
+[OBSERVE] 1784465770.141985 dpid=1 port=3 tx_rate=4.889Mbps threshold=7.000Mbps
+[OBSERVE] 1784465772.142035 dpid=1 port=3 tx_rate=4.893Mbps threshold=7.000Mbps
+[OBSERVE] 1784465774.142563 dpid=1 port=3 tx_rate=4.898Mbps threshold=7.000Mbps
+[OBSERVE] 1784465776.142850 dpid=1 port=3 tx_rate=4.887Mbps threshold=7.000Mbps
+[OBSERVE] 1784465778.143064 dpid=1 port=3 tx_rate=4.899Mbps threshold=7.000Mbps
+[OBSERVE] 1784465780.143424 dpid=1 port=3 tx_rate=2.895Mbps threshold=7.000Mbps
+[OBSERVE] 1784465782.144232 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784465784.145598 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784465786.146306 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784465788.147492 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[OBSERVE] 1784465790.148109 dpid=1 port=3 tx_rate=0.000Mbps threshold=7.000Mbps
+[SDN] 1784465792.183396 switch_disconnected dpid=4
+[SDN] 1784465792.196697 switch_disconnected dpid=1
+[SDN] 1784465792.203347 switch_disconnected dpid=3
+[SDN] 1784465792.219761 switch_disconnected dpid=2

@@ -1,0 +1,30 @@
+{
+  "intent": {
+    "name": "protect-critical-service",
+    "description": "Maintain the h1-to-h4 critical service by automatically rerouting it when the shared primary path is persistently congested"
+  },
+  "critical_flow": {
+    "src": "10.0.0.1",
+    "dst": "10.0.0.4"
+  },
+  "background_flow": {
+    "src": "10.0.0.2",
+    "dst": "10.0.0.3"
+  },
+  "paths": {
+    "primary": ["s1", "s2", "s4"],
+    "backup": ["s1", "s3", "s4"]
+  },
+  "monitoring": {
+    "switch_dpid": 1,
+    "port_no": 3,
+    "poll_interval_sec": 2
+  },
+  "thresholds": {
+    "congestion_mbps": 7.0,
+    "consecutive_samples": 2
+  },
+  "action": {
+    "on_congestion": "reroute_critical_flow_to_backup"
+  }
+}

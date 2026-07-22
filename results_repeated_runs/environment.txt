@@ -1,0 +1,34 @@
+===== DATE =====
+2026-07-19T08:34:32-04:00
+
+===== OS =====
+No LSB modules are available.
+Distributor ID:	Ubuntu
+Description:	Ubuntu 18.04.3 LTS
+Release:	18.04
+Codename:	bionic
+
+===== KERNEL =====
+Linux eirini-VirtualBox 5.0.0-37-generic #40~18.04.1-Ubuntu SMP Thu Nov 14 12:06:39 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+
+===== PYTHON =====
+Python 2.7.15+
+Python 3.6.8
+
+===== MININET =====
+2.3.0d6
+
+===== OVS =====
+ovs-vsctl (Open vSwitch) 2.9.2
+DB Schema 7.15.1
+
+===== RYU =====
+ryu-manager 4.15
+
+===== IPERF3 =====
+iperf 3.1.3
+Linux eirini-VirtualBox 5.0.0-37-generic #40~18.04.1-Ubuntu SMP Thu Nov 14 12:06:39 UTC 2019 x86_64
+Optional features available: CPU affinity setting, IPv6 flow label, TCP congestion algorithm setting, sendfile / zerocopy, socket pacing
+
+===== TRAFFIC CONTROL =====
+tc utility, iproute2-ss180129
